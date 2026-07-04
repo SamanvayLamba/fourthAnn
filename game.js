@@ -214,7 +214,16 @@ function faceHTML(key, emoji) {
   const MIN_W = 55, MAX_W = 62;       // happy zone
   const SCALE_LO = 52, SCALE_HI = 65; // meter scale
 
-  let best = Number(localStorage.getItem("anni_best") || 0);
+  // Safe localStorage access — iOS Safari can throw when cookies/storage are
+  // blocked, which would otherwise break the whole game before it wires up.
+  function safeGet(key) {
+    try { return localStorage.getItem(key); } catch (e) { return null; }
+  }
+  function safeSet(key, val) {
+    try { localStorage.setItem(key, val); } catch (e) { /* ignore */ }
+  }
+
+  let best = Number(safeGet("anni_best") || 0);
   bestEl.textContent = best;
 
   const player = {
@@ -297,7 +306,7 @@ function faceHTML(key, emoji) {
     running = false;
     if (score > best) {
       best = score;
-      localStorage.setItem("anni_best", best);
+      safeSet("anni_best", best);
       bestEl.textContent = best;
     }
     overlay.classList.remove("hidden");
