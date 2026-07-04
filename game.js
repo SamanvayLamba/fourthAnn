@@ -27,6 +27,7 @@ const panels = document.querySelectorAll(".tab-panel");
 function showTab(name) {
   tabBtns.forEach((b) => b.classList.toggle("active", b.dataset.tab === name));
   panels.forEach((p) => p.classList.toggle("active", p.id === name));
+  document.dispatchEvent(new CustomEvent("tabshown", { detail: name }));
 }
 tabBtns.forEach((b) => b.addEventListener("click", () => showTab(b.dataset.tab)));
 document.querySelectorAll("[data-goto]").forEach((el) =>
@@ -62,21 +63,7 @@ document.querySelectorAll("[data-goto]").forEach((el) =>
   }, 20);
 })();
 
-/* ---------------- Reasons cards ---------------- */
-(function buildReasons() {
-  const wrap = document.getElementById("reasonCards");
-  REASONS.forEach((r) => {
-    const card = document.createElement("div");
-    card.className = "card";
-    card.innerHTML = `
-      <div class="card-inner">
-        <div class="card-face card-front">${r.front}</div>
-        <div class="card-face card-back">${r.back}</div>
-      </div>`;
-    card.addEventListener("click", () => card.classList.toggle("flipped"));
-    wrap.appendChild(card);
-  });
-})();
+
 
 document.getElementById("year").textContent = new Date().getFullYear();
 
@@ -379,6 +366,16 @@ function faceHTML(key, emoji) {
           text: (delta > 0 ? "+" : "") + delta.toFixed(1) + "kg",
           color: delta > 0 ? "#e14b7f" : "#3aa76d", life: 60,
         });
+        // Score goes up with every food eaten (dumbbells don't score)
+        if (it.type === "food") {
+          score += 10;
+          scoreEl.textContent = score;
+          popups.push({
+            x: player.x + 20, y: player.y - player.h - 30,
+            text: "+10",
+            color: "#b980f0", life: 60,
+          });
+        }
         updateWeightUI();
         if (weight < MIN_W || weight > MAX_W) { endGame(); return; }
       }
@@ -827,9 +824,10 @@ function faceHTML(key, emoji) {
   newBtn.addEventListener("click", build);
   againBtn.addEventListener("click", () => { overlay.classList.add("hidden"); build(); });
 
-  // Build lazily the first time the Match tab is opened.
-  const matchTabBtn = document.querySelector('.tab-btn[data-tab="match"]');
-  if (matchTabBtn) matchTabBtn.addEventListener("click", () => { if (!built) build(); });
+  // Build lazily whenever the Match tab is shown (via tab bar OR a Home button).
+  document.addEventListener("tabshown", (e) => {
+    if (e.detail === "match" && !built) build();
+  });
 
   // If photos are still loading when the tab is already open, build once ready.
   const rebuildIfActive = () => {
