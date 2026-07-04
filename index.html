@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="theme-color" content="#ff6b9d" />
+  <title>Shreya &amp; Samanvay · Happy 4th Anniversary 💖</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Floating hearts background -->
+  <div class="hearts" id="hearts" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-heart">💖</span>
+      <span class="brand-text">Shreya &amp; Samanvay</span>
+    </div>
+    <nav class="tabs" id="tabs">
+      <button class="tab-btn active" data-tab="home">Home</button>
+      <button class="tab-btn" data-tab="play">Weight Run</button>
+      <button class="tab-btn" data-tab="maze">Maze</button>
+      <button class="tab-btn" data-tab="match">Match</button>
+      <button class="tab-btn" data-tab="reasons">Reasons</button>
+      <button class="tab-btn" data-tab="letter">Love Letter</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HOME TAB -->
+    <section class="tab-panel active" id="home">
+      <div class="hero">
+        <p class="hero-kicker">Happy Anniversary, Shreya 💕</p>
+        <h1 class="hero-title">Four Years of Shreya &amp; Samanvay</h1>
+        <p class="hero-sub">
+          Every day with you is my favorite day, Shreya. Here's a little
+          something I made, just for us. Play, flip, and read till the end. 💖
+        </p>
+
+        <div class="counter-card">
+          <div class="counter-item">
+            <span class="counter-num" id="daysCount">0</span>
+            <span class="counter-label">days together</span>
+          </div>
+          <div class="counter-divider"></div>
+          <div class="counter-item">
+            <span class="counter-num">4</span>
+            <span class="counter-label">years &amp; counting</span>
+          </div>
+          <div class="counter-divider"></div>
+          <div class="counter-item">
+            <span class="counter-num">∞</span>
+            <span class="counter-label">more to come</span>
+          </div>
+        </div>
+
+        <div class="cta-row">
+          <button class="cta" data-goto="play">Play Weight Run →</button>
+          <button class="cta cta-alt" data-goto="maze">Try the Maze →</button>
+        </div>
+        <p class="hint">Tip: set your real "together since" date at the top of <code>game.js</code> to make the day counter yours.</p>
+      </div>
+    </section>
+
+    <!-- PLAY TAB -->
+    <section class="tab-panel" id="play">
+      <div class="game-wrap">
+        <div class="game-head">
+          <h2>Keep Shreya Balanced &amp; Happy 👩‍🦰</h2>
+          <p class="game-blurb">
+            Shreya loves pasta 🍝 and ice cream 🍨 (yum, +weight) but also her gym time 🏋️ (‑weight).
+            Keep her weight in the happy zone <b>55–62 kg</b>. <b>Jump</b> over what you want to skip,
+            <b>eat</b> what you want to catch. It gets faster the longer you survive!
+          </p>
+        </div>
+
+        <div class="hud">
+          <div class="hud-item">
+            <span class="hud-label">Score</span>
+            <span class="hud-val" id="score">0</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">Best</span>
+            <span class="hud-val" id="best">0</span>
+          </div>
+          <div class="hud-weight">
+            <div class="weight-row">
+              <span class="hud-label">Weight</span>
+              <span class="hud-val"><span id="weightVal">58.0</span> kg</span>
+            </div>
+            <div class="weight-bar">
+              <div class="weight-zone"></div>
+              <div class="weight-fill" id="weightFill"></div>
+            </div>
+            <div class="weight-scale"><span>52</span><span>55</span><span>62</span><span>65</span></div>
+          </div>
+        </div>
+
+        <div class="canvas-holder">
+          <canvas id="game" width="900" height="340"></canvas>
+          <div class="overlay" id="overlay">
+            <div class="overlay-inner">
+              <div class="overlay-char" id="overlayChar">👩‍🦰</div>
+              <h3 id="overlayTitle">Ready?</h3>
+              <p id="overlayText">Press <b>Space</b> / tap to jump. Eat 🍝🍨 to gain, 🏋️ to lose. Keep Shreya at 55–62 kg!</p>
+              <button class="cta" id="startBtn">Start</button>
+            </div>
+          </div>
+        </div>
+        <p class="controls-hint">⌨️ Space / ↑ to jump &nbsp;·&nbsp; 👆 tap the game on mobile</p>
+      </div>
+    </section>
+
+    <!-- MAZE TAB -->
+    <section class="tab-panel" id="maze">
+      <div class="game-wrap">
+        <div class="game-head">
+          <h2>Help Shreya Find Samanvay 🧩</h2>
+          <p class="game-blurb">
+            Guide Shreya 👩‍🦰 through the maze to reach Samanvay 🧔. Use the
+            <b>arrow keys</b> or the on-screen buttons. Each level gets a little bigger.
+            Collect the heart 💖 on the way for bonus love points!
+          </p>
+        </div>
+
+        <div class="hud">
+          <div class="hud-item">
+            <span class="hud-label">Level</span>
+            <span class="hud-val" id="mazeLevel">1</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">Moves</span>
+            <span class="hud-val" id="mazeMoves">0</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">Hearts</span>
+            <span class="hud-val" id="mazeHearts">0</span>
+          </div>
+          <div class="hud-item" style="margin-left:auto">
+            <button class="cta cta-small" id="mazeNew">New Maze</button>
+          </div>
+        </div>
+
+        <div class="canvas-holder">
+          <canvas id="maze-canvas" width="600" height="600"></canvas>
+          <div class="overlay hidden" id="mazeOverlay">
+            <div class="overlay-inner">
+              <div class="overlay-char">💑</div>
+              <h3 id="mazeOverlayTitle">You found each other! 💖</h3>
+              <p id="mazeOverlayText">Shreya reached Samanvay.</p>
+              <button class="cta" id="mazeNextBtn">Next level →</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="dpad" id="dpad">
+          <button class="dpad-btn up" data-dir="up" aria-label="Up">▲</button>
+          <button class="dpad-btn left" data-dir="left" aria-label="Left">◀</button>
+          <button class="dpad-btn down" data-dir="down" aria-label="Down">▼</button>
+          <button class="dpad-btn right" data-dir="right" aria-label="Right">▶</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MATCH TAB -->
+    <section class="tab-panel" id="match">
+      <div class="game-wrap">
+        <div class="game-head">
+          <h2>Match Our Memories 🃏</h2>
+          <p class="game-blurb">
+            Flip two cards at a time to find matching photos of us. Find all the
+            pairs in as few moves as you can 💖
+          </p>
+        </div>
+
+        <div class="hud">
+          <div class="hud-item">
+            <span class="hud-label">Moves</span>
+            <span class="hud-val" id="matchMoves">0</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">Pairs</span>
+            <span class="hud-val" id="matchPairs">0 / 0</span>
+          </div>
+          <div class="hud-item" style="margin-left:auto">
+            <button class="cta cta-small" id="matchNew">New Game</button>
+          </div>
+        </div>
+
+        <div class="match-board" id="matchBoard"></div>
+        <p class="gallery-empty" id="matchEmpty">
+          Add photos to <code>images/shreya</code>, <code>images/samanvay</code>
+          and <code>images/us</code> and they'll become cards here.
+        </p>
+      </div>
+    </section>
+
+    <!-- MATCH WIN OVERLAY -->
+    <div class="match-overlay hidden" id="matchOverlay">
+      <div class="overlay-inner">
+        <div class="overlay-char">💞</div>
+        <h3>All matched! 💖</h3>
+        <p id="matchWinText"></p>
+        <button class="cta" id="matchAgain">Play again</button>
+      </div>
+    </div>
+
+    <!-- REASONS TAB -->
+    <section class="tab-panel" id="reasons">
+      <div class="reasons-wrap">
+        <h2>Reasons I Love You, Shreya</h2>
+        <p class="section-sub">Tap a card to flip it 💌</p>
+        <div class="cards" id="reasonCards"></div>
+      </div>
+    </section>
+
+    <!-- LETTER TAB -->
+    <section class="tab-panel" id="letter">
+      <div class="letter-wrap">
+        <div class="letter">
+          <h2>To My Shreya</h2>
+          <p>My dearest Shreya,</p>
+          <p>
+            Four years ago I got the luckiest thing that ever happened to me: you.
+            Since then every ordinary day has felt a little more like magic just
+            because you're in it.
+          </p>
+          <p>
+            Thank you for your laugh, your patience, your pasta cravings and your
+            ice-cream runs, and for dragging me to the gym anyway. Thank you for
+            being my home.
+          </p>
+          <p>
+            Here's to four years down and a whole lifetime of adventures, silly
+            games, and midnight snacks still ahead of us.
+          </p>
+          <p class="signoff">Forever yours,<br />Samanvay 💖</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">Made with 💖 by Samanvay for Shreya · <span id="year"></span></footer>
+
+  <script src="game.js"></script>
+</body>
+</html>
