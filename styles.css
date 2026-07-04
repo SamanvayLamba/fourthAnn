@@ -452,6 +452,7 @@ main { position: relative; z-index: 1; }
 }
 .mcard-front { background: #fff; transform: rotateY(180deg); }
 .mcard-front img { width: 100%; height: 100%; object-fit: cover; }
+.mcard-emoji { font-size: clamp(28px, 8vw, 44px); }
 .mcard.matched { animation: pop 0.4s ease; }
 .mcard.matched .mcard-face { box-shadow: 0 0 0 3px var(--happy), var(--shadow); }
 @keyframes pop { 50% { transform: scale(1.07); } }

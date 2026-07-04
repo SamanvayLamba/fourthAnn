@@ -748,14 +748,33 @@ function faceHTML(key, emoji) {
   let matchedPairs = 0;
   let lock = false;
   let built = false;
+  let usedPhotos = false;
 
-  // Gather every photo we have loaded, across all three folders.
-  function allPhotos() {
-    const list = [];
-    (spriteSets.shreya || []).forEach((img) => list.push(img.src));
-    (spriteSets.samanvay || []).forEach((img) => list.push(img.src));
-    usPhotos.forEach((p) => list.push(p.src));
-    return [...new Set(list)];
+  function photoCount() {
+    return new Set([
+      ...(spriteSets.shreya || []).map((i) => i.src),
+      ...(spriteSets.samanvay || []).map((i) => i.src),
+      ...usPhotos.map((p) => p.src),
+    ]).size;
+  }
+
+  // Cute emoji used when there are no photos, so anyone can still play.
+  const EMOJI_CARDS = ["🍝", "🍨", "🏋️", "💖", "🌙", "🎯", "😍", "🤗", "🌸", "⭐"];
+
+  // Build the list of card "faces". Uses photos if available, otherwise
+  // falls back to emoji so the game works with or without photos.
+  function cardFaces() {
+    const photos = [];
+    (spriteSets.shreya || []).forEach((img) => photos.push(img.src));
+    (spriteSets.samanvay || []).forEach((img) => photos.push(img.src));
+    usPhotos.forEach((p) => photos.push(p.src));
+    const uniquePhotos = [...new Set(photos)];
+
+    if (uniquePhotos.length >= 3) {
+      return uniquePhotos.map((src) => ({ key: src, kind: "img", val: src }));
+    }
+    // No/too few photos -> emoji pairs
+    return EMOJI_CARDS.map((e) => ({ key: "e:" + e, kind: "emoji", val: e }));
   }
 
   function shuffle(a) {
@@ -767,26 +786,31 @@ function faceHTML(key, emoji) {
   }
 
   function build() {
-    const photos = allPhotos();
-    if (!photos.length) { emptyEl.style.display = ""; return; }
+    const faces = cardFaces();
+    if (!faces.length) { emptyEl.style.display = ""; return; }
     emptyEl.style.display = "none";
     built = true;
+    usedPhotos = faces[0].kind === "img";
     moves = 0; matchedPairs = 0; flipped = []; lock = false;
     movesEl.textContent = 0;
-    pairsEl.textContent = "0 / " + photos.length;
+    pairsEl.textContent = "0 / " + faces.length;
 
-    deck = shuffle(photos.concat(photos)); // two of each
+    deck = shuffle(faces.concat(faces)); // two of each
     board.innerHTML = "";
-    deck.forEach((src) => {
+    deck.forEach((face) => {
       const card = document.createElement("div");
       card.className = "mcard";
-      card.dataset.src = src;
+      card.dataset.key = face.key;
+      const front =
+        face.kind === "img"
+          ? '<div class="mcard-face mcard-front"><img alt="" loading="lazy"></div>'
+          : `<div class="mcard-face mcard-front"><span class="mcard-emoji">${face.val}</span></div>`;
       card.innerHTML =
         '<div class="mcard-inner">' +
         '<div class="mcard-face mcard-back">💖</div>' +
-        '<div class="mcard-face mcard-front"><img alt="" loading="lazy"></div>' +
+        front +
         "</div>";
-      card.querySelector("img").src = src;
+      if (face.kind === "img") card.querySelector("img").src = face.val;
       card.addEventListener("click", () => flip(card));
       board.appendChild(card);
     });
@@ -803,7 +827,7 @@ function faceHTML(key, emoji) {
     movesEl.textContent = moves;
     lock = true;
     const [a, b] = flipped;
-    if (a.dataset.src === b.dataset.src) {
+    if (a.dataset.key === b.dataset.key) {
       setTimeout(() => {
         a.classList.add("matched");
         b.classList.add("matched");
@@ -838,9 +862,13 @@ function faceHTML(key, emoji) {
     if (e.detail === "match" && !built) build();
   });
 
-  // If photos are still loading when the tab is already open, build once ready.
+  // If photos are still loading, (re)build once ready:
+  //  - build if not built yet
+  //  - upgrade an emoji board to photos, but only before the player has moved
   const rebuildIfActive = () => {
-    if (!built && document.getElementById("match").classList.contains("active")) build();
+    if (!document.getElementById("match").classList.contains("active")) return;
+    if (!built) { build(); return; }
+    if (!usedPhotos && moves === 0 && photoCount() >= 3) build();
   };
   onSpriteLoad(rebuildIfActive);
   onUsReady(rebuildIfActive);
